@@ -1,0 +1,233 @@
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.subtitle {
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+}
+
+.headerActions {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-4);
+}
+
+@media (max-width: 1200px) {
+    .metricsGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .metricsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.metricCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-lg);
+    transition: all var(--transition-base);
+}
+
+.metricCard:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+.metricIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.metricInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.metricValue {
+    font-size: 1.375rem;
+    font-weight: 800;
+}
+
+.metricLabel {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+}
+
+.metricTrend {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.chartsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+}
+
+@media (max-width: 900px) {
+    .chartsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chartCard {
+    padding: var(--space-6);
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-lg);
+}
+
+.chartHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+}
+
+.chartHeader h3 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.chartIcon {
+    color: var(--brand-primary-light);
+}
+
+.chartBody {}
+
+.pieLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+    margin-top: var(--space-4);
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.legendDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.quickActions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.quickAction {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--border-radius-md);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+}
+
+.quickAction:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.quickAction svg:first-child {
+    color: var(--brand-primary-light);
+}
+
+.quickAction svg:last-child {
+    margin-left: auto;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.quickAction:hover svg:last-child {
+    opacity: 1;
+}
+
+.recentActivity {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-primary);
+}
+
+.recentActivity h4 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+}
+
+.actItem {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+}
+
+.actDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+.actContent {
+    display: flex;
+    flex-direction: column;
+}
+
+.actUser {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.actDesc {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}

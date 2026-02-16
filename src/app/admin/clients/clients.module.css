@@ -1,0 +1,284 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.title svg {
+    color: var(--brand-primary-light);
+}
+
+.subtitle {
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+    margin-top: var(--space-1);
+}
+
+.searchWrap {
+    position: relative;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.searchInput {
+    width: 100%;
+    padding: var(--space-3) var(--space-4) var(--space-3) 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-lg);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+
+.searchInput:focus {
+    border-color: var(--brand-primary);
+}
+
+.searchInput::placeholder {
+    color: var(--text-muted);
+}
+
+.clientsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: var(--space-5);
+}
+
+@media (max-width: 480px) {
+    .clientsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.clientCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-lg);
+    transition: all var(--transition-base);
+    animation: slideInUp 0.4s ease-out both;
+}
+
+.clientCard:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+.clientHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.clientAvatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-full);
+    background: var(--brand-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+}
+
+.clientInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.clientName {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.clientCompany {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+}
+
+.clientContact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.contactItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.contactItem:hover {
+    color: var(--brand-primary-light);
+}
+
+.contactItem svg {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.clientStats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--border-primary);
+}
+
+.clientStat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+}
+
+.clientStat svg {
+    color: var(--text-muted);
+}
+
+.activeProject {
+    padding: var(--space-3) var(--space-4);
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.06), rgba(6, 182, 212, 0.06));
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-md);
+}
+
+.activeLabel {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--brand-primary-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.activeProjectInfo {
+    margin-top: var(--space-2);
+}
+
+.activeProjectName {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.activeProgressWrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.activeProgressBar {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-tertiary);
+    border-radius: var(--border-radius-full);
+    overflow: hidden;
+}
+
+.activeProgressFill {
+    height: 100%;
+    background: var(--brand-gradient);
+    border-radius: var(--border-radius-full);
+    transition: width 1s ease-out;
+}
+
+.activeProgressLabel {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-tertiary);
+}
+
+.clientActions {
+    display: flex;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-primary);
+}
+
+.clientAction {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--border-radius-md);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    border: 1px solid var(--border-primary);
+}
+
+.clientAction:hover {
+    background: var(--bg-hover);
+    color: var(--brand-primary-light);
+    border-color: var(--border-hover);
+}
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-10);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.emptyState p {
+    font-size: 0.9375rem;
+    color: var(--text-tertiary);
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

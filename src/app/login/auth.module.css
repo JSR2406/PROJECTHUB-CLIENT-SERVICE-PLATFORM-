@@ -1,0 +1,301 @@
+.authPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.authGlow1 {
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.authGlow2 {
+    position: absolute;
+    bottom: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.10) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.authCard {
+    width: 100%;
+    max-width: 440px;
+    padding: var(--space-8);
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-xl);
+    position: relative;
+    z-index: 1;
+    animation: fadeSlideUp 0.5s ease-out;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.authBrand {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.logoIcon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto var(--space-4);
+    background: var(--brand-gradient);
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.authTitle {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: var(--space-1);
+}
+
+.authSubtitle {
+    font-size: 0.9375rem;
+    color: var(--text-tertiary);
+}
+
+.errorMsg {
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-4);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: var(--border-radius-md);
+    font-size: 0.8125rem;
+    color: var(--status-error);
+}
+
+.authForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.inputLabel {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.inputWrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.inputIcon {
+    position: absolute;
+    left: 14px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4) var(--space-3) 42px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-md);
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    outline: none;
+    transition: border-color var(--transition-fast);
+    font-family: var(--font-primary);
+}
+
+.input:focus {
+    border-color: var(--brand-primary);
+}
+
+.input::placeholder {
+    color: var(--text-muted);
+}
+
+.togglePassword {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 4px;
+    transition: color var(--transition-fast);
+}
+
+.togglePassword:hover {
+    color: var(--text-primary);
+}
+
+.authBtn {
+    width: 100%;
+    justify-content: center;
+    margin-top: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    font-size: 0.9375rem;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-5) 0;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-primary);
+}
+
+.googleBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-3) var(--space-5);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-md);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-primary);
+}
+
+.googleBtn:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-hover);
+}
+
+.authFooter {
+    text-align: center;
+    margin-top: var(--space-5);
+}
+
+.authFooter p {
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-2);
+}
+
+.authLink {
+    color: var(--brand-primary-light);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.authLink:hover {
+    text-decoration: underline;
+}
+
+.altOption {
+    font-size: 0.8125rem !important;
+    color: var(--text-muted) !important;
+}
+
+.demoBox {
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    background: rgba(139, 92, 246, 0.06);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: var(--border-radius-md);
+}
+
+.demoLabel {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--brand-primary-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.demoCreds {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+}
+
+.demoCred {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.demoCred strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Register-specific */
+.inputRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+@media (max-width: 480px) {
+    .inputRow {
+        grid-template-columns: 1fr;
+    }
+}
+
+.termsCheck {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.termsCheck input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--brand-primary);
+    margin-top: 2px;
+    cursor: pointer;
+}
+
+.termsLabel {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+}

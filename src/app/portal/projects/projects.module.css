@@ -1,0 +1,430 @@
+/* ============= Projects Page ============= */
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.subtitle {
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.viewToggle {
+    display: flex;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+}
+
+.viewBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: none;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-primary);
+}
+
+.viewBtn:hover {
+    color: var(--text-primary);
+}
+
+.viewActive {
+    background: var(--brand-primary);
+    color: white;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.searchWrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-md);
+    color: var(--text-tertiary);
+    flex: 1;
+    max-width: 320px;
+}
+
+.searchInput {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    outline: none;
+    width: 100%;
+    font-family: var(--font-primary);
+}
+
+.searchInput::placeholder {
+    color: var(--text-muted);
+}
+
+.filterChips {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.chip {
+    padding: var(--space-2) var(--space-3);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-full);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-family: var(--font-primary);
+    white-space: nowrap;
+}
+
+.chip:hover {
+    border-color: var(--border-hover);
+}
+
+.chipActive {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary-light);
+}
+
+/* ============= KANBAN ============= */
+.kanban {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(220px, 1fr));
+    gap: var(--space-4);
+    overflow-x: auto;
+    padding-bottom: var(--space-4);
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1200px) {
+    .kanban {
+        grid-template-columns: repeat(6, 240px);
+    }
+}
+
+.kanbanColumn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-height: 200px;
+}
+
+.columnHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.columnDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.columnTitle {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.columnCount {
+    margin-left: auto;
+    min-width: 22px;
+    height: 22px;
+    border-radius: var(--border-radius-full);
+    background: var(--bg-glass-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-tertiary);
+}
+
+.columnBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
+}
+
+.emptyColumn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    border: 2px dashed var(--border-primary);
+    border-radius: var(--border-radius-lg);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+}
+
+/* Kanban Card */
+.kanbanCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-md);
+    cursor: grab;
+    transition: all var(--transition-base);
+    text-decoration: none;
+}
+
+.kanbanCard:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.kanbanCard:active {
+    cursor: grabbing;
+}
+
+.cardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cardNumber {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+}
+
+.priorityDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.cardTitle {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.cardClient {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.clientAvatar {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--border-radius-full);
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.cardFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cardService {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+    text-transform: capitalize;
+}
+
+.cardDeadline {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.6875rem;
+    color: var(--text-tertiary);
+}
+
+.cardProgress {
+    margin-top: 2px;
+}
+
+.cardProgressBar {
+    height: 3px;
+    background: var(--bg-tertiary);
+    border-radius: var(--border-radius-full);
+    overflow: hidden;
+}
+
+.cardProgressFill {
+    height: 100%;
+    border-radius: var(--border-radius-full);
+    transition: width 0.5s ease;
+}
+
+/* ============= TABLE ============= */
+.tableWrap {
+    overflow-x: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-lg);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.table th {
+    padding: var(--space-4) var(--space-5);
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    font-size: 0.8125rem;
+    border-bottom: 1px solid var(--border-primary);
+    white-space: nowrap;
+}
+
+.table td {
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--border-primary);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: background var(--transition-fast);
+}
+
+.table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tableLink {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+}
+
+.tableNumber {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.tableTitle {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.capitalize {
+    text-transform: capitalize;
+}
+
+.tableBadge {
+    display: inline-flex;
+    padding: 2px var(--space-3);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-full);
+    text-transform: capitalize;
+    border: 1px solid;
+}
+
+.tableProgress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 100px;
+}
+
+.tableProgressBar {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-tertiary);
+    border-radius: var(--border-radius-full);
+    overflow: hidden;
+}
+
+.tableProgressFill {
+    height: 100%;
+    background: var(--brand-gradient);
+    border-radius: var(--border-radius-full);
+}
+
+.tableProgress span {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    min-width: 28px;
+}
+
+.tableAction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--border-radius-sm);
+    color: var(--text-tertiary);
+    transition: all var(--transition-fast);
+}
+
+.tableAction:hover {
+    background: var(--bg-glass-light);
+    color: var(--brand-primary-light);
+}

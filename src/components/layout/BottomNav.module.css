@@ -1,0 +1,81 @@
+.bottomNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--bottombar-height);
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 var(--space-2);
+    padding-bottom: var(--safe-area-bottom);
+    z-index: var(--z-fixed);
+}
+
+@media (min-width: 769px) {
+    .bottomNav {
+        display: none;
+    }
+}
+
+.tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--space-2) var(--space-3);
+    color: var(--text-tertiary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    position: relative;
+    min-width: 48px;
+    min-height: 48px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tab.active {
+    color: var(--brand-primary-light);
+}
+
+.iconWrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+}
+
+.accentIcon {
+    width: 48px;
+    height: 48px;
+    background: var(--brand-gradient);
+    border-radius: var(--border-radius-full);
+    color: white;
+    margin-top: -16px;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+}
+
+.label {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.tab.accent .label {
+    color: var(--brand-primary-light);
+    font-weight: 700;
+}
+
+.activeDot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    position: absolute;
+    bottom: 2px;
+}
