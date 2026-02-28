@@ -636,3 +636,120 @@
     font-size: 0.8125rem;
     color: var(--text-muted);
 }
+
+/* Portfolio & Projects */
+.portfolioGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+}
+
+@media (max-width: 900px) {
+    .portfolioGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .portfolioGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.portfolioCard {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    transition: all var(--transition-base);
+    animation: fadeInUp 0.5s ease-out both;
+}
+
+.portfolioCard:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-4px);
+}
+
+.portfolioImageWrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: var(--bg-secondary);
+}
+
+.portfolioImage {
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolioCard:hover .portfolioImage {
+    transform: scale(1.05);
+}
+
+.portfolioOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.portfolioCard:hover .portfolioOverlay {
+    opacity: 1;
+}
+
+.portfolioActions {
+    display: flex;
+    gap: var(--space-4);
+    transform: translateY(20px);
+    transition: transform var(--transition-base);
+}
+
+.portfolioCard:hover .portfolioActions {
+    transform: translateY(0);
+}
+
+.portfolioActionBtn {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-full);
+    background: white;
+    color: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.portfolioActionBtn:hover {
+    background: var(--brand-primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+.portfolioContent {
+    padding: var(--space-6);
+}
+
+.portfolioCategory {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brand-primary-light);
+    margin-bottom: var(--space-2);
+    display: block;
+}
+
+.portfolioTitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}

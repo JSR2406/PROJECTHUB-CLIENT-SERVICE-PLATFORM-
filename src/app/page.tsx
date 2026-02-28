@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Zap, ArrowRight, Check, Star, Globe, ShoppingCart,
   Calendar, Palette, Code, Shield, Clock, Users,
   ChevronDown, Sparkles, Phone, Mail, MapPin,
-  MessageSquare, CheckCircle, TrendingUp, Award
+  MessageSquare, CheckCircle, TrendingUp, Award,
+  ExternalLink, Github
 } from 'lucide-react';
 import styles from './home.module.css';
 
@@ -32,6 +34,40 @@ const TESTIMONIALS = [
   { name: 'Vikram Gupta', company: 'Gupta Construction', text: 'Professional, fast, and affordable. Our website looks incredible and drives real business results.', rating: 5 },
 ];
 
+const PORTFOLIO_PROJECTS = [
+  {
+    title: 'E-Commerce Store',
+    category: 'Online Shopping',
+    image: '/projects/ecommerce.png',
+    github: 'https://github.com/JSR2406/E-commerce-store-',
+    demo: 'https://ecommerce-store-invicis-projects.vercel.app',
+  },
+  {
+    title: 'Doctor Clinic Appointment',
+    category: 'Healthcare Booking',
+    image: '/projects/clinic.png',
+    github: 'https://github.com/JSR2406/DOCTOR-CLINIC-APPOINTMENT-WEBSITE-',
+    demo: 'https://clinic-pwa-invicis-projects.vercel.app',
+  },
+  {
+    title: 'Roomfinder Website',
+    category: 'Real Estate Platform',
+    image: '/projects/roomfinder.png',
+    github: 'https://github.com/JSR2406/Roomfinder-Website',
+    demo: null,
+  }
+];
+
+const CHATBOT_PROJECTS = [
+  {
+    title: 'Student Query Chatbot',
+    category: 'AI Assistant',
+    image: '/projects/chatbot.png',
+    github: 'https://github.com/JSR2406/Student-Query-Chatbot-',
+    demo: null,
+  }
+];
+
 export default function HomePage() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -52,6 +88,8 @@ export default function HomePage() {
           </div>
           <div className={styles.navLinks}>
             <a href="#services" className={styles.navLink}>Services</a>
+            <a href="#portfolio" className={styles.navLink}>Portfolio</a>
+            <a href="#chatbots" className={styles.navLink}>Chatbots</a>
             <a href="#process" className={styles.navLink}>Process</a>
             <a href="#testimonials" className={styles.navLink}>Reviews</a>
             <a href="#contact" className={styles.navLink}>Contact</a>
@@ -121,6 +159,82 @@ export default function HomePage() {
                 <h3 className={styles.serviceTitle}>{service.title}</h3>
                 <p className={styles.serviceDesc}>{service.desc}</p>
                 <span className={styles.servicePrice}>{service.price}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio */}
+      <section id="portfolio" className={styles.section} style={{ background: 'var(--bg-card)' }}>
+        <div className={styles.sectionInner}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionTag}>Our Work</span>
+            <h2 className={styles.sectionTitle}>Featured <span className="gradient-text">Web Projects</span></h2>
+            <p className={styles.sectionDesc}>Explore some of our recent web applications and platforms built with modern technologies.</p>
+          </div>
+          <div className={styles.portfolioGrid}>
+            {PORTFOLIO_PROJECTS.map((project, i) => (
+              <div key={project.title} className={styles.portfolioCard} style={{ animationDelay: `${i * 150}ms` }}>
+                <div className={styles.portfolioImageWrap}>
+                  <Image src={project.image} alt={project.title} fill className={styles.portfolioImage} />
+                  <div className={styles.portfolioOverlay}>
+                    <div className={styles.portfolioActions}>
+                      {project.demo && (
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className={styles.portfolioActionBtn} title="Live Demo">
+                          <ExternalLink size={20} />
+                        </a>
+                      )}
+                      {project.github && (
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" className={styles.portfolioActionBtn} title="Source Code">
+                          <Github size={20} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.portfolioContent}>
+                  <span className={styles.portfolioCategory}>{project.category}</span>
+                  <h3 className={styles.portfolioTitle}>{project.title}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Chatbots */}
+      <section id="chatbots" className={styles.section}>
+        <div className={styles.sectionInner}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionTag}>AI & Automations</span>
+            <h2 className={styles.sectionTitle}>Custom <span className="gradient-text">Chatbots</span></h2>
+            <p className={styles.sectionDesc}>Intelligent autonomous conversational agents designed to improve engagement and support.</p>
+          </div>
+          <div className={styles.portfolioGrid}>
+            {CHATBOT_PROJECTS.map((project, i) => (
+              <div key={project.title} className={styles.portfolioCard} style={{ animationDelay: `${i * 150}ms` }}>
+                <div className={styles.portfolioImageWrap}>
+                  <Image src={project.image} alt={project.title} fill className={styles.portfolioImage} />
+                  <div className={styles.portfolioOverlay}>
+                    <div className={styles.portfolioActions}>
+                      {project.demo && (
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className={styles.portfolioActionBtn} title="Live Demo">
+                          <ExternalLink size={20} />
+                        </a>
+                      )}
+                      {project.github && (
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" className={styles.portfolioActionBtn} title="Source Code">
+                          <Github size={20} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.portfolioContent}>
+                  <span className={styles.portfolioCategory}>{project.category}</span>
+                  <h3 className={styles.portfolioTitle}>{project.title}</h3>
+                </div>
               </div>
             ))}
           </div>
