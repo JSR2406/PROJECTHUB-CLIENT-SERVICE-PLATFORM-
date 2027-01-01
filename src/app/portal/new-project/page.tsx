@@ -56,9 +56,9 @@ export default function NewProjectPage() {
                     <div className={styles.successIcon}>
                         <CheckCircle size={64} />
                     </div>
-                    <h1 className={styles.successTitle}>Project Submitted! 🎉</h1>
+                    <h1 className={styles.successTitle}>Demo request preview complete</h1>
                     <p className={styles.successSubtitle}>
-                        We&apos;ve received your project request and will get back to you within 24 hours.
+                        This is a fictional preview. No project request was sent or received.
                     </p>
                     <div className={styles.confetti}>
                         {Array.from({ length: 20 }).map((_, i) => (
@@ -395,7 +395,7 @@ export default function NewProjectPage() {
                                     </label>
                                     <label className={styles.termCheck}>
                                         <input type="checkbox" />
-                                        <span>I understand the payment terms</span>
+                                        <span>I understand this is a demo; no payment is made</span>
                                     </label>
                                     <label className={styles.termCheck}>
                                         <input type="checkbox" />
@@ -422,7 +422,7 @@ export default function NewProjectPage() {
                     disabled={!canProceed()}
                 >
                     {wizard.step === 4 ? (
-                        <>Submit Project <CheckCircle size={16} /></>
+                        <>Preview Demo Request <CheckCircle size={16} /></>
                     ) : (
                         <>Next Step <ArrowRight size={16} /></>
                     )}

@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { useAppStore } from '@/store';
-import { Plus, Edit, Trash2, ExternalLink, Image as ImageIcon, X, Upload } from 'lucide-react';
+import { Plus, Edit, Trash2, ExternalLink, Image as ImageIcon, X } from 'lucide-react';
 import styles from './admin-portfolio.module.css';
 import Image from 'next/image';
-import { uploadFile, createPortfolioItem, deletePortfolioItem } from '@/services/database';
+import { createPortfolioItem, deletePortfolioItem } from '@/services/database';
 
 export default function AdminPortfolioPage() {
     const { portfolioItems, setPortfolioItems } = useAppStore();
@@ -13,25 +13,11 @@ export default function AdminPortfolioPage() {
     const [newItem, setNewItem] = useState({
         title: '', description: '', image: '', liveUrl: '', client: '', tags: ''
     });
-    const fileInputRef = useRef<HTMLInputElement>(null);
 
     const handleDelete = async (id: string) => {
-        if (confirm('Are you sure you want to delete this item?')) {
-            await deletePortfolioItem(id);
+        if (confirm('Remove this demo item from the current session?')) {
+            if (!await deletePortfolioItem(id)) return;
             setPortfolioItems(portfolioItems.filter(i => i.id !== id));
-        }
-    };
-
-    const handleImageSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files?.[0]) {
-            const file = e.target.files[0];
-            const url = await uploadFile(file);
-            if (url) {
-                setNewItem({ ...newItem, image: url });
-            } else {
-                alert('Backend (Supabase) not configured. Using placeholder.');
-                setNewItem({ ...newItem, image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800' });
-            }
         }
     };
 
@@ -41,15 +27,16 @@ export default function AdminPortfolioPage() {
             id: `port-${Date.now()}`,
             title: newItem.title,
             description: newItem.description,
-            image: newItem.image,
+            image: newItem.image || portfolioItems[0]?.image || '/icons/icon-192.png',
             liveUrl: newItem.liveUrl,
             client: newItem.client,
             tags: newItem.tags.split(',').map(t => t.trim()),
             date: new Date().toISOString().split('T')[0],
             stats: { views: '0', likes: 0 }
         };
-        await createPortfolioItem(item);
-        setPortfolioItems([item, ...portfolioItems]);
+        const created = await createPortfolioItem(item);
+        if (!created) return;
+        setPortfolioItems([created, ...portfolioItems]);
         setIsAdding(false);
         setNewItem({ title: '', description: '', image: '', liveUrl: '', client: '', tags: '' });
     };
@@ -61,7 +48,7 @@ export default function AdminPortfolioPage() {
             <div className={styles.header}>
                 <div>
                     <h1 className={styles.title}>Portfolio Management</h1>
-                    <p className={styles.subtitle}>Manage your showcase projects ({items.length})</p>
+                    <p className={styles.subtitle}>Manage fictional demo showcase ({items.length})</p>
                 </div>
                 <button
                     className="btn btn-primary"
@@ -76,7 +63,7 @@ export default function AdminPortfolioPage() {
                 <div className={styles.modalOverlay}>
                     <div className={styles.modal}>
                         <div className={styles.modalHeader}>
-                            <h3>Add New Project</h3>
+                            <h3>Add Demo Project</h3>
                             <button onClick={() => setIsAdding(false)}><X size={20} /></button>
                         </div>
                         <form onSubmit={handleAdd} className={styles.form}>
@@ -111,27 +98,12 @@ export default function AdminPortfolioPage() {
                                 <label>Cover Image</label>
                                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                                     <input
-                                        required
                                         readOnly
                                         value={newItem.image}
-                                        placeholder="Upload image..."
+                                        placeholder="Demo placeholder image"
                                         style={{ flex: 1, background: 'var(--bg-secondary)', border: '1px solid var(--border-primary)', padding: '8px', borderRadius: '4px' }}
                                     />
-                                    <input
-                                        type="file"
-                                        ref={fileInputRef}
-                                        onChange={handleImageSelect}
-                                        style={{ display: 'none' }}
-                                        accept="image/*"
-                                    />
-                                    <button
-                                        type="button"
-                                        className="btn btn-secondary"
-                                        onClick={() => fileInputRef.current?.click()}
-                                        title="Upload to Supabase"
-                                    >
-                                        <Upload size={16} />
-                                    </button>
+                                    <span>Demo image only; attachments disabled.</span>
                                 </div>
                             </div>
                             <div className={styles.inputGroup}>

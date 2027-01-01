@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useAppStore } from '@/store';
 import { Send, Paperclip, Image as ImageIcon, Check, CheckCheck, Search } from 'lucide-react';
-import { getMessages, sendMessage, subscribeToMessages, uploadFile, Message } from '@/services/messaging';
+import { getMessages, sendMessage, Message } from '@/services/messaging';
 import styles from './admin-messages.module.css';
 
 export default function AdminMessagesPage() {
@@ -12,29 +12,22 @@ export default function AdminMessagesPage() {
     const [messages, setMessages] = useState<Message[]>([]);
     const [isSending, setIsSending] = useState(false);
     const chatEndRef = useRef<HTMLDivElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [messageError, setMessageError] = useState('');
 
     const formatTime = (ts: string) => {
         return new Date(ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     };
 
-    // Fetch Messages
-    const fetchMsgs = async () => {
-        const data = await getMessages(activeProject);
-        setMessages(data || []);
-    };
-
     useEffect(() => {
-        fetchMsgs();
-        const subscription = subscribeToMessages(activeProject, (payload) => {
-            setMessages((prev) => [...prev, payload.new as Message]);
+        let active = true;
+        setMessages([]);
+        setMessageError('');
+        getMessages(activeProject, 'admin').then(data => {
+            if (active) setMessages(data);
+        }).catch(() => {
+            if (active) setMessageError('Demo messages unavailable.');
         });
-        const interval = setInterval(fetchMsgs, 2000);
-
-        return () => {
-            subscription?.unsubscribe();
-            clearInterval(interval);
-        };
+        return () => { active = false; };
     }, [activeProject]);
 
     useEffect(() => {
@@ -55,41 +48,17 @@ export default function AdminMessagesPage() {
             read: false,
         };
 
-        const sent = await sendMessage(msg);
+        const sent = await sendMessage(msg, 'admin');
         if (sent) {
             setMessages((prev) => [...prev, sent]);
             setNewMessage('');
+            setMessageError('');
+        } else {
+            setMessageError('Demo message not added. Check the project and message length.');
         }
         setIsSending(false);
     };
 
-    const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files && e.target.files[0]) {
-            const file = e.target.files[0];
-            setIsSending(true);
-            const url = await uploadFile(file);
-            console.log('Uploaded URL:', url);
-
-            if (url) {
-                const type = file.type.startsWith('image/') ? 'image' : (file.type.startsWith('video/') ? 'video' : 'file');
-                const msg = {
-                    projectId: activeProject,
-                    senderId: 'admin-001',
-                    senderName: 'Support',
-                    senderRole: 'admin' as const,
-                    content: type === 'image' ? 'Sent an image' : `Sent a file: ${file.name}`,
-                    type: type as any,
-                    fileUrl: url,
-                    read: false,
-                };
-                const sent = await sendMessage(msg);
-                if (sent) setMessages((prev) => [...prev, sent]);
-            }
-            setIsSending(false);
-        }
-    };
-
-    const triggerFile = () => fileInputRef.current?.click();
 
     const { projects: allProjects } = useAppStore();
     const projectMessages = messages.filter((m) => m.projectId === activeProject);
@@ -98,6 +67,7 @@ export default function AdminMessagesPage() {
 
     return (
         <div className={styles.messagesPage}>
+            {messageError && <p role="alert">{messageError}</p>}
             {/* Conversation List */}
             <div className={styles.conversationList}>
                 <div className={styles.convHeader}>
@@ -182,19 +152,18 @@ export default function AdminMessagesPage() {
                 </div>
 
                 <div className={styles.chatInput}>
-                    <input type="file" ref={fileInputRef} onChange={handleFileSelect} className="hidden" style={{ display: 'none' }} />
-                    <button className={styles.inputAction} onClick={triggerFile}><Paperclip size={18} /></button>
-                    <button className={styles.inputAction} onClick={triggerFile}><ImageIcon size={18} /></button>
+                    <button className={styles.inputAction} disabled aria-label="Attachments unavailable in demo"><Paperclip size={18} /></button>
+                    <button className={styles.inputAction} disabled aria-label="Attachments unavailable in demo"><ImageIcon size={18} /></button>
                     <input
                         type="text"
-                        placeholder="Type a message..."
+                        placeholder="Add a fictional demo message…" maxLength={500}
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                         className={styles.messageInput}
                         disabled={isSending}
                     />
-                    <button className={styles.sendBtn} onClick={handleSend} disabled={!newMessage.trim() || isSending}>
+                    <button className={styles.sendBtn} onClick={handleSend} aria-label="Add demo message (not sent)" disabled={!newMessage.trim() || isSending}>
                         <Send size={18} />
                     </button>
                 </div>

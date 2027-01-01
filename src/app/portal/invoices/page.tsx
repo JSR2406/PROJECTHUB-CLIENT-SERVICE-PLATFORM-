@@ -9,7 +9,7 @@ import {
 import styles from './invoices.module.css';
 
 const STATUS_CONFIG: Record<string, { icon: React.ElementType; color: string; label: string }> = {
-    paid: { icon: CheckCircle, color: '#10B981', label: 'Paid' },
+    paid: { icon: CheckCircle, color: '#10B981', label: 'Example paid (unverified)' },
     sent: { icon: Clock, color: '#3B82F6', label: 'Sent' },
     overdue: { icon: AlertTriangle, color: '#EF4444', label: 'Overdue' },
     draft: { icon: Receipt, color: '#64748B', label: 'Draft' },
@@ -47,7 +47,7 @@ export default function InvoicesPage() {
                     </div>
                     <div>
                         <span className={styles.invoiceStatValue}>₹{totalPaid.toLocaleString('en-IN')}</span>
-                        <span className={styles.invoiceStatLabel}>Total Paid</span>
+                        <span className={styles.invoiceStatLabel}>Example paid amount</span>
                     </div>
                 </div>
                 <div className={styles.invoiceStat}>
@@ -56,7 +56,7 @@ export default function InvoicesPage() {
                     </div>
                     <div>
                         <span className={styles.invoiceStatValue}>₹{totalPending.toLocaleString('en-IN')}</span>
-                        <span className={styles.invoiceStatLabel}>Pending</span>
+                        <span className={styles.invoiceStatLabel}>Example pending</span>
                     </div>
                 </div>
                 <div className={styles.invoiceStat}>

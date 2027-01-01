@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { Settings, User, CreditCard, Lock, Bell, Palette, Globe, Save } from 'lucide-react';
 import styles from './admin-settings.module.css';
 
@@ -10,7 +9,7 @@ export default function AdminSettingsPage() {
             <div className={styles.header}>
                 <div>
                     <h1 className={styles.title}><Settings size={24} /> Settings</h1>
-                    <p className={styles.subtitle}>Manage your account and system preferences</p>
+                    <p className={styles.subtitle}>Demo settings preview; account changes not enabled</p>
                 </div>
             </div>
 
@@ -29,15 +28,15 @@ export default function AdminSettingsPage() {
                         <div className={styles.formGrid}>
                             <div className={styles.inputGroup}>
                                 <label>Full Name</label>
-                                <input type="text" defaultValue="Janmejay Singh" />
+                                <input type="text" defaultValue="Demo Administrator" />
                             </div>
                             <div className={styles.inputGroup}>
                                 <label>Email Address</label>
-                                <input type="email" defaultValue="janmejay@projecthub.in" />
+                                <input type="email" defaultValue="admin@example.invalid" />
                             </div>
                             <div className={styles.inputGroup}>
                                 <label>Phone</label>
-                                <input type="tel" defaultValue="+91 76973 47683" />
+                                <input type="tel" defaultValue="" />
                             </div>
                             <div className={styles.inputGroup}>
                                 <label>Company Name</label>
@@ -71,7 +70,7 @@ export default function AdminSettingsPage() {
                     </div>
 
                     <div className={styles.actions}>
-                        <button className="btn btn-primary"><Save size={18} /> Save Changes</button>
+                        <button className="btn btn-primary" disabled><Save size={18} /> Save Changes</button>
                     </div>
                 </div>
             </div>

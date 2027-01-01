@@ -123,10 +123,10 @@ export const MOCK_PROJECTS: Project[] = [
     {
         id: 'prj-001',
         projectNumber: 'PRJ-2026-0045',
-        title: 'Sharma Electronics Online Store',
+        title: 'Example Electronics Online Store',
         description: 'E-commerce website for electronics retailer with product catalog and Razorpay integration',
         clientId: 'client-001',
-        clientName: 'Rajesh Sharma',
+        clientName: 'Demo Client 01',
         clientAvatar: '',
         service: 'ecommerce',
         package: 'standard',
@@ -144,10 +144,10 @@ export const MOCK_PROJECTS: Project[] = [
     {
         id: 'prj-002',
         projectNumber: 'PRJ-2026-0046',
-        title: 'Dr. Patel Dental Clinic',
+        title: 'Dr. Example Dental Clinic',
         description: 'Appointment booking system with calendar, automated reminders and patient management',
         clientId: 'client-002',
-        clientName: 'Dr. Priya Patel',
+        clientName: 'Demo Client 02',
         service: 'appointment-system',
         package: 'standard',
         status: 'review',
@@ -164,10 +164,10 @@ export const MOCK_PROJECTS: Project[] = [
     {
         id: 'prj-003',
         projectNumber: 'PRJ-2026-0047',
-        title: 'Gupta & Sons Construction',
+        title: 'Example Construction',
         description: 'Professional business website showcasing services, projects portfolio and contact',
         clientId: 'client-003',
-        clientName: 'Vikram Gupta',
+        clientName: 'Demo Client 03',
         service: 'basic-website',
         package: 'standard',
         status: 'completed',
@@ -187,7 +187,7 @@ export const MOCK_PROJECTS: Project[] = [
         title: 'Anita\'s Photography Portfolio',
         description: 'Creative portfolio website with interactive gallery and client booking form',
         clientId: 'client-004',
-        clientName: 'Anita Desai',
+        clientName: 'Demo Client 04',
         service: 'portfolio',
         package: 'premium',
         status: 'development',
@@ -204,10 +204,10 @@ export const MOCK_PROJECTS: Project[] = [
     {
         id: 'prj-005',
         projectNumber: 'PRJ-2026-0049',
-        title: 'MindSpace Coworking App',
+        title: 'Example Coworking App',
         description: 'Custom web application for coworking space management with booking and billing',
         clientId: 'client-005',
-        clientName: 'Arjun Mehta',
+        clientName: 'Demo Client 05',
         service: 'custom-webapp',
         package: 'standard',
         status: 'requirements',
@@ -224,10 +224,10 @@ export const MOCK_PROJECTS: Project[] = [
     {
         id: 'prj-006',
         projectNumber: 'PRJ-2026-0050',
-        title: 'Fresh Bakes Online Order',
+        title: 'Example Bakery Online Order',
         description: 'E-commerce platform for bakery with menu, customization, and delivery management',
         clientId: 'client-006',
-        clientName: 'Neha Singh',
+        clientName: 'Demo Client 06',
         service: 'ecommerce',
         package: 'starter',
         status: 'lead',
@@ -245,12 +245,12 @@ export const MOCK_PROJECTS: Project[] = [
 
 // ============= MOCK CLIENTS =============
 export const MOCK_CLIENTS: Client[] = [
-    { id: 'client-001', name: 'Rajesh Sharma', email: 'rajesh@sharmaelectronics.com', phone: '+91 98765 43210', company: 'Sharma Electronics', projectCount: 1, totalSpent: 12500, joinedAt: '2026-01-18', lastActive: '2026-02-14' },
-    { id: 'client-002', name: 'Dr. Priya Patel', email: 'drpriya@dentalcare.in', phone: '+91 87654 32109', company: 'Patel Dental Clinic', projectCount: 1, totalSpent: 14000, joinedAt: '2026-01-24', lastActive: '2026-02-13' },
-    { id: 'client-003', name: 'Vikram Gupta', email: 'vikram@guptaconstruction.com', phone: '+91 76543 21098', company: 'Gupta & Sons Construction', projectCount: 1, totalSpent: 10000, joinedAt: '2026-01-08', lastActive: '2026-01-20' },
-    { id: 'client-004', name: 'Anita Desai', email: 'anita@anitaphotography.com', phone: '+91 65432 10987', projectCount: 1, totalSpent: 6000, joinedAt: '2026-01-30', lastActive: '2026-02-14' },
-    { id: 'client-005', name: 'Arjun Mehta', email: 'arjun@mindspace.co.in', phone: '+91 54321 09876', company: 'MindSpace Coworking', projectCount: 1, totalSpent: 25000, joinedAt: '2026-02-08', lastActive: '2026-02-13' },
-    { id: 'client-006', name: 'Neha Singh', email: 'neha@freshbakes.in', phone: '+91 43210 98765', company: 'Fresh Bakes', projectCount: 1, totalSpent: 0, joinedAt: '2026-02-12', lastActive: '2026-02-12' },
+    { id: 'client-001', name: 'Demo Client 01', email: 'demo-client-1@example.invalid', phone: '', company: 'Example Electronics', projectCount: 1, totalSpent: 12500, joinedAt: '2026-01-18', lastActive: '2026-02-14' },
+    { id: 'client-002', name: 'Demo Client 02', email: 'demo-client-2@example.invalid', phone: '', company: 'Example Dental Clinic', projectCount: 1, totalSpent: 14000, joinedAt: '2026-01-24', lastActive: '2026-02-13' },
+    { id: 'client-003', name: 'Demo Client 03', email: 'demo-client-3@example.invalid', phone: '', company: 'Example Construction', projectCount: 1, totalSpent: 10000, joinedAt: '2026-01-08', lastActive: '2026-01-20' },
+    { id: 'client-004', name: 'Demo Client 04', email: 'demo-client-4@example.invalid', phone: '', projectCount: 1, totalSpent: 6000, joinedAt: '2026-01-30', lastActive: '2026-02-14' },
+    { id: 'client-005', name: 'Demo Client 05', email: 'demo-client-5@example.invalid', phone: '', company: 'Example Coworking', projectCount: 1, totalSpent: 25000, joinedAt: '2026-02-08', lastActive: '2026-02-13' },
+    { id: 'client-006', name: 'Demo Client 06', email: 'demo-client-6@example.invalid', phone: '', company: 'Example Bakery', projectCount: 1, totalSpent: 0, joinedAt: '2026-02-12', lastActive: '2026-02-12' },
 ];
 
 // ============= PORTFOLIO / SHOWCASE =============
@@ -285,9 +285,9 @@ export const MOCK_INVOICES: Invoice[] = [
         id: 'inv-001',
         invoiceNumber: 'INV-2026-0078',
         projectId: 'prj-001',
-        projectTitle: 'Sharma Electronics Online Store',
+        projectTitle: 'Example Electronics Online Store',
         clientId: 'client-001',
-        clientName: 'Rajesh Sharma',
+        clientName: 'Demo Client 01',
         amount: 12500,
         gst: 2250,
         totalAmount: 14750,
@@ -303,9 +303,9 @@ export const MOCK_INVOICES: Invoice[] = [
         id: 'inv-002',
         invoiceNumber: 'INV-2026-0079',
         projectId: 'prj-001',
-        projectTitle: 'Sharma Electronics Online Store',
+        projectTitle: 'Example Electronics Online Store',
         clientId: 'client-001',
-        clientName: 'Rajesh Sharma',
+        clientName: 'Demo Client 01',
         amount: 12500,
         gst: 2250,
         totalAmount: 14750,
@@ -320,9 +320,9 @@ export const MOCK_INVOICES: Invoice[] = [
         id: 'inv-003',
         invoiceNumber: 'INV-2026-0080',
         projectId: 'prj-002',
-        projectTitle: 'Dr. Patel Dental Clinic',
+        projectTitle: 'Dr. Example Dental Clinic',
         clientId: 'client-002',
-        clientName: 'Dr. Priya Patel',
+        clientName: 'Demo Client 02',
         amount: 14000,
         gst: 2520,
         totalAmount: 16520,
@@ -340,7 +340,7 @@ export const MOCK_INVOICES: Invoice[] = [
         projectId: 'prj-004',
         projectTitle: 'Anita\'s Photography Portfolio',
         clientId: 'client-004',
-        clientName: 'Anita Desai',
+        clientName: 'Demo Client 04',
         amount: 6000,
         gst: 1080,
         totalAmount: 7080,
@@ -356,9 +356,9 @@ export const MOCK_INVOICES: Invoice[] = [
         id: 'inv-005',
         invoiceNumber: 'INV-2026-0082',
         projectId: 'prj-005',
-        projectTitle: 'MindSpace Coworking App',
+        projectTitle: 'Example Coworking App',
         clientId: 'client-005',
-        clientName: 'Arjun Mehta',
+        clientName: 'Demo Client 05',
         amount: 25000,
         gst: 4500,
         totalAmount: 29500,
@@ -374,22 +374,22 @@ export const MOCK_INVOICES: Invoice[] = [
 // ============= MOCK MESSAGES =============
 export const MOCK_MESSAGES: Message[] = [
     {
-        id: 'msg-001', projectId: 'prj-001', senderId: 'client-001', senderName: 'Rajesh Sharma',
+        id: 'msg-001', projectId: 'prj-001', senderId: 'client-001', senderName: 'Demo Client 01',
         senderRole: 'client', content: 'Hi, I wanted to check the progress on the product catalog page. When can I see a preview?',
         type: 'text', read: true, createdAt: '2026-02-14T08:15:00Z',
     },
     {
         id: 'msg-002', projectId: 'prj-001', senderId: 'admin-001', senderName: 'ProjectHub Team',
-        senderRole: 'admin', content: 'Hi Rajesh! The product catalog is 80% complete. I\'ll share a preview link by tomorrow evening. The payment gateway integration is also underway.',
+        senderRole: 'admin', content: 'Hello demo client! The product catalog is 80% complete. I\'ll share a preview link by tomorrow evening. The payment gateway integration is also underway.',
         type: 'text', read: true, createdAt: '2026-02-14T08:30:00Z',
     },
     {
-        id: 'msg-003', projectId: 'prj-002', senderId: 'client-002', senderName: 'Dr. Priya Patel',
+        id: 'msg-003', projectId: 'prj-002', senderId: 'client-002', senderName: 'Demo Client 02',
         senderRole: 'client', content: 'The booking system looks great! Can we add WhatsApp notification for confirmations?',
         type: 'text', read: false, createdAt: '2026-02-13T15:00:00Z',
     },
     {
-        id: 'msg-004', projectId: 'prj-004', senderId: 'client-004', senderName: 'Anita Desai',
+        id: 'msg-004', projectId: 'prj-004', senderId: 'client-004', senderName: 'Demo Client 04',
         senderRole: 'client', content: 'I\'ve uploaded some new photos for the gallery section. Please use the edited versions.',
         type: 'text', read: false, createdAt: '2026-02-14T06:00:00Z',
     },
@@ -397,20 +397,20 @@ export const MOCK_MESSAGES: Message[] = [
 
 // ============= MOCK ACTIVITIES =============
 export const MOCK_ACTIVITIES: Activity[] = [
-    { id: 'act-001', projectId: 'prj-001', projectTitle: 'Sharma Electronics Online Store', userId: 'admin-001', userName: 'You', action: 'Updated project status', description: 'Status changed to Development', type: 'status', timestamp: '2026-02-14T08:30:00Z' },
-    { id: 'act-002', projectId: 'prj-002', projectTitle: 'Dr. Patel Dental Clinic', userId: 'admin-001', userName: 'You', action: 'Completed review', description: 'Project sent for client review', type: 'project', timestamp: '2026-02-13T15:00:00Z' },
-    { id: 'act-003', projectId: 'prj-004', projectTitle: 'Anita\'s Photography Portfolio', userId: 'client-004', userName: 'Anita Desai', action: 'Uploaded files', description: '12 new photos uploaded to gallery', type: 'file', timestamp: '2026-02-14T06:00:00Z' },
-    { id: 'act-004', projectId: 'prj-003', projectTitle: 'Gupta & Sons Construction', userId: 'client-003', userName: 'Vikram Gupta', action: 'Payment received', description: '₹10,000 final payment received', type: 'payment', timestamp: '2026-01-20T12:00:00Z' },
-    { id: 'act-005', projectId: 'prj-005', projectTitle: 'MindSpace Coworking App', userId: 'client-005', userName: 'Arjun Mehta', action: 'New message', description: 'Sent requirements document', type: 'message', timestamp: '2026-02-13T10:00:00Z' },
-    { id: 'act-006', projectId: 'prj-006', projectTitle: 'Fresh Bakes Online Order', userId: 'client-006', userName: 'Neha Singh', action: 'New lead', description: 'E-commerce inquiry submitted', type: 'project', timestamp: '2026-02-12T09:00:00Z' },
+    { id: 'act-001', projectId: 'prj-001', projectTitle: 'Example Electronics Online Store', userId: 'admin-001', userName: 'You', action: 'Updated project status', description: 'Status changed to Development', type: 'status', timestamp: '2026-02-14T08:30:00Z' },
+    { id: 'act-002', projectId: 'prj-002', projectTitle: 'Dr. Example Dental Clinic', userId: 'admin-001', userName: 'You', action: 'Completed review', description: 'Project sent for client review', type: 'project', timestamp: '2026-02-13T15:00:00Z' },
+    { id: 'act-003', projectId: 'prj-004', projectTitle: 'Anita\'s Photography Portfolio', userId: 'client-004', userName: 'Demo Client 04', action: 'Uploaded files', description: '12 new photos uploaded to gallery', type: 'file', timestamp: '2026-02-14T06:00:00Z' },
+    { id: 'act-004', projectId: 'prj-003', projectTitle: 'Example Construction', userId: 'client-003', userName: 'Demo Client 03', action: 'Payment received', description: '₹10,000 final payment received', type: 'payment', timestamp: '2026-01-20T12:00:00Z' },
+    { id: 'act-005', projectId: 'prj-005', projectTitle: 'Example Coworking App', userId: 'client-005', userName: 'Demo Client 05', action: 'New message', description: 'Sent requirements document', type: 'message', timestamp: '2026-02-13T10:00:00Z' },
+    { id: 'act-006', projectId: 'prj-006', projectTitle: 'Example Bakery Online Order', userId: 'client-006', userName: 'Demo Client 06', action: 'New lead', description: 'E-commerce inquiry submitted', type: 'project', timestamp: '2026-02-12T09:00:00Z' },
 ];
 
 // ============= MOCK NOTIFICATIONS =============  
 export const MOCK_NOTIFICATIONS: Notification[] = [
-    { id: 'notif-001', userId: 'admin-001', title: 'New Message', message: 'Rajesh Sharma sent a message about product catalog', type: 'info', read: false, actionUrl: '/portal/projects/prj-001', timestamp: '2026-02-14T08:15:00Z' },
-    { id: 'notif-002', userId: 'admin-001', title: 'Payment Overdue', message: 'Invoice INV-2026-0082 for MindSpace Coworking is overdue', type: 'warning', read: false, actionUrl: '/portal/invoices', timestamp: '2026-02-13T00:00:00Z' },
-    { id: 'notif-003', userId: 'admin-001', title: 'Files Uploaded', message: 'Anita Desai uploaded 12 new photos', type: 'success', read: false, actionUrl: '/portal/projects/prj-004', timestamp: '2026-02-14T06:00:00Z' },
-    { id: 'notif-004', userId: 'admin-001', title: 'New Lead', message: 'Neha Singh submitted an e-commerce inquiry', type: 'info', read: true, actionUrl: '/portal/projects/prj-006', timestamp: '2026-02-12T09:00:00Z' },
+    { id: 'notif-001', userId: 'admin-001', title: 'New Message', message: 'Demo Client 01 sent a message about product catalog', type: 'info', read: false, actionUrl: '/portal/projects/prj-001', timestamp: '2026-02-14T08:15:00Z' },
+    { id: 'notif-002', userId: 'admin-001', title: 'Payment Overdue', message: 'Invoice INV-2026-0082 for Example Coworking is overdue', type: 'warning', read: false, actionUrl: '/portal/invoices', timestamp: '2026-02-13T00:00:00Z' },
+    { id: 'notif-003', userId: 'admin-001', title: 'Files Uploaded', message: 'Demo Client 04 uploaded 12 new photos', type: 'success', read: false, actionUrl: '/portal/projects/prj-004', timestamp: '2026-02-14T06:00:00Z' },
+    { id: 'notif-004', userId: 'admin-001', title: 'New Lead', message: 'Demo Client 06 submitted an e-commerce inquiry', type: 'info', read: true, actionUrl: '/portal/projects/prj-006', timestamp: '2026-02-12T09:00:00Z' },
 ];
 
 // ============= DASHBOARD STATS =============

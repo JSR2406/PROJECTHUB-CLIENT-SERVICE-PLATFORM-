@@ -39,8 +39,8 @@ export default function Sidebar() {
 
     // Simulated User State (In production, use auth context)
     const user = isAdmin
-        ? { name: 'Janmejay Singh', role: 'Administrator', initials: 'JS' }
-        : { name: 'Client Account', role: 'Client', initials: 'CA' };
+        ? { name: 'Demo Administrator', role: 'Administrator', initials: 'DA' }
+        : { name: 'Demo Client 01', role: 'Client', initials: 'CA' };
 
     return (
         <>

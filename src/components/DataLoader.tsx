@@ -1,17 +1,17 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { useAppStore } from '@/store';
 
 export default function DataLoader() {
+    const path = usePathname();
     const loadAllData = useAppStore((s) => s.loadAllData);
-    const isDataLoaded = useAppStore((s) => s.isDataLoaded);
-
+    const clearData = useAppStore((s) => s.clearData);
     useEffect(() => {
-        if (!isDataLoaded) {
-            loadAllData();
-        }
-    }, [loadAllData, isDataLoaded]);
-
-    return null; // invisible component
+        if (path === '/admin' || path.startsWith('/admin/')) void loadAllData('admin');
+        else if (path === '/portal' || path.startsWith('/portal/')) void loadAllData('client');
+        else clearData();
+    }, [path, loadAllData, clearData]);
+    return null;
 }

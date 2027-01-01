@@ -15,7 +15,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'ProjectHub - Client Portal',
-  description: 'Manage your web projects on the go. ProjectHub is a modern web agency portal with real-time project tracking, messaging, and invoicing.',
+  description: 'A prototype client-service portal. Fictional demo only when explicitly enabled; live tenant data, billing and messaging are unavailable.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,

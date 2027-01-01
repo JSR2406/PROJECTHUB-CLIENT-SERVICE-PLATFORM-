@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { User, Bell, Download, Save, LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import styles from './profile.module.css';
@@ -8,26 +8,15 @@ import styles from './profile.module.css';
 export default function ProfilePage() {
     const router = useRouter();
     const [user, setUser] = useState({
-        name: 'Client Account',
-        email: 'client@example.com',
+        name: 'Demo Client 01',
+        email: 'demo-client-1@example.invalid',
         phone: '',
         company: '',
         role: 'client'
     });
 
-    useEffect(() => {
-        const stored = localStorage.getItem('ph_user');
-        if (stored) {
-            try {
-                setUser(JSON.parse(stored));
-            } catch (e) {
-                console.error('Failed to parse user data');
-            }
-        }
-    }, []);
 
     const handleLogout = () => {
-        localStorage.removeItem('ph_user');
         router.push('/login');
     };
 
@@ -36,7 +25,7 @@ export default function ProfilePage() {
             <div className={styles.header}>
                 <h1 className={styles.title}>My Profile</h1>
                 <button onClick={handleLogout} className="btn btn-ghost text-error">
-                    <LogOut size={16} /> Sign Out
+                    <LogOut size={16} /> Exit Demo
                 </button>
             </div>
 
