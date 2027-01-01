@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useCallback } from 'react';
+import { useEffect } from 'react';
 import { useAppStore } from '@/store';
 
 export default function PWAProvider({ children }: { children: React.ReactNode }) {
@@ -10,11 +10,11 @@ export default function PWAProvider({ children }: { children: React.ReactNode })
     useEffect(() => {
         const handleOnline = () => {
             setOnline(true);
-            addToast({ title: 'Back Online', message: 'Syncing your data...', type: 'success' });
+            addToast({ title: 'Back Online', message: 'Connected. Demo data is local only; no sync occurs.', type: 'success' });
         };
         const handleOffline = () => {
             setOnline(false);
-            addToast({ title: 'Offline Mode', message: 'Working offline. Will sync when connected.', type: 'warning' });
+            addToast({ title: 'Offline Mode', message: 'Connection unavailable. No background sync is enabled.', type: 'warning' });
         };
 
         window.addEventListener('online', handleOnline);

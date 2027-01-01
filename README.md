@@ -4,14 +4,14 @@
 
 # 🚀 ProjectHub — Client Service Platform
 
-**A modern full-stack platform connecting clients with service providers — featuring an AI-powered chatbot assistant, portfolio showcase, and seamless project matching.**
+**A prototype client-service portal with an explicitly opt-in fictional demo and a public portfolio showcase. Live client authentication, data access, messaging and billing are disabled pending server-side ownership and payment verification.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com)
 
-🔗 **[Live Demo](https://projecthub-steel.vercel.app)**
+🔗 **[Existing public deployment (not updated by this proposal)](https://projecthub-steel.vercel.app)**
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## 🧠 Overview
 
-**ProjectHub** is a client-service matching platform built with Next.js 14 and Supabase. It enables clients to discover skilled service providers, browse portfolios, interact via AI chatbot, and manage project workflows — all in one sleek, modern interface.
+**ProjectHub** is a client-service matching platform built with Next.js 16 and Supabase. It enables clients to discover skilled service providers, browse portfolios, interact via AI chatbot, and manage project workflows — all in one sleek, modern interface.
 
 ---
 
@@ -31,7 +31,7 @@
 | 🤖 **AI Chatbot** | Intelligent assistant for client queries and project scoping |
 | 🔍 **Smart Matching** | Match clients with providers based on project requirements |
 | 📊 **Dashboard** | Track active projects, proposals, and analytics |
-| 🔒 **Auth** | Supabase authentication with role-based access |
+| 🔒 **Auth** | Live authentication unavailable; fictional demo scopes only |
 | 📱 **Responsive UI** | Mobile-first design with smooth animations |
 
 ---
@@ -40,10 +40,10 @@
 
 | Layer | Technology |
 |-------|------------|
-| **Framework** | Next.js 14 (App Router) |
+| **Framework** | Next.js 16 (App Router) |
 | **Language** | TypeScript (61.7%) |
-| **Database** | Supabase (PostgreSQL) |
-| **Auth** | Supabase Authentication |
+| **Database** | Supabase schema proposal; browser access disabled |
+| **Auth** | Unavailable pending real tenant authentication |
 | **Styling** | CSS Modules |
 | **Fonts** | Geist (next/font) |
 | **Deployment** | Vercel |
@@ -60,7 +60,7 @@ PROJECTHUB-CLIENT-SERVICE-PLATFORM-/
 │   │   ├── portfolio/      # Portfolio section
 │   │   └── chatbot/        # AI chatbot section
 │   ├── components/         # Reusable UI components
-│   └── lib/                # Supabase client & utilities
+│   └── lib/                # Live Supabase client disabled; utilities
 ├── public/                 # Static assets
 ├── SUPABASE_SETUP.md       # Database setup guide
 └── package.json
@@ -78,9 +78,8 @@ cd PROJECTHUB-CLIENT-SERVICE-PLATFORM-
 # Install dependencies
 npm install
 
-# Set up environment variables
-cp .env.example .env.local
-# Add your Supabase URL & anon key
+# Optional fictional demo (omit for unavailable mode)
+printf 'NEXT_PUBLIC_PROJECTHUB_DEMO_MODE=true\n' > .env.local
 
 # Run development server
 npm run dev
@@ -93,11 +92,10 @@ Open [http://localhost:3000](http://localhost:3000)
 ## 🔑 Environment Variables
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+NEXT_PUBLIC_PROJECTHUB_DEMO_MODE=true
 ```
 
-See `SUPABASE_SETUP.md` for full database schema setup instructions.
+Do not configure real client data. See `SUPABASE_SETUP.md` for the review-only schema/migration and live release gates.
 
 ---
 
@@ -111,3 +109,12 @@ See `SUPABASE_SETUP.md` for full database schema setup instructions.
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:58A6FF,100:0D1117&height=100&section=footer"/>
 </div>
+
+## Data mode and safety hold
+
+Set `NEXT_PUBLIC_PROJECTHUB_DEMO_MODE=true` at build time to browse the fictional client/admin demo. Default mode is unavailable: even configured Supabase credentials do not enable live client data, accounts, messaging or billing. The login/register views do not collect credentials. Demo records are clearly labelled, client view is scoped to one synthetic client, and sample invoice status is not verified payment evidence. Draft project and message interactions remain local only, attachments and billing writes disabled, no background sync. See `SUPABASE_SETUP.md` and the review-only containment migration. Do not deploy or connect real records until actual tenant authentication and policy integration are tested.
+
+Run `npm run test:data` for pure synthetic data-scope/provenance checks; then `npm run build`. SQL source checks are not database policy execution. A real Supabase emulator/access test, migration, browser verification and production assessment remain separate gates.
+
+## Dependency security follow-up (2027-01-01)
+Exact prior draft dependency audit (all installed and development dependencies, no omitted scopes): 20 findings (2 critical, 13 high, 4 moderate, 1 low). Pinned Next.js and matching eslint-config-next from 16.1.6 to 16.5.3; applied compatible transitive fixes to the lockfile without forcing major upgrades or running installation scripts. Fresh full npm audit after the locked install reported 0 findings (exit 0, 465 dependency entries). The 8 synthetic data-policy tests, TypeScript check, and Next 16.5.3 default unavailable-mode production build (21 static pages) passed locally. Audit results are a dated dependency snapshot, not a full application/security certification. No live auth, Teable, Supabase, messaging, payment, or deployment was enabled; previous production release gates remain.

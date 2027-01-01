@@ -40,8 +40,8 @@ export default function ClientDashboard() {
     const myInvoices = invoices.filter(inv => inv.clientId === CURRENT_CLIENT_ID);
     const pendingAmount = myInvoices.filter(i => i.status !== 'paid').reduce((s, i) => s + (i.totalAmount || 0), 0);
 
-    // All ongoing projects across the agency (just names + status for client visibility)
-    const ongoingProjects = projects.filter(p => p.status !== 'completed' && p.status !== 'lead');
+    // Only the fictional client's own projects.
+    const ongoingProjects = myProjects.filter(p => p.status !== 'completed' && p.status !== 'lead');
 
     return (
         <div className={styles.dashboard}>
@@ -49,7 +49,7 @@ export default function ClientDashboard() {
             <div className={styles.welcomeBanner}>
                 <div className={styles.welcomeContent}>
                     <h1 className={styles.welcomeTitle}>
-                        Welcome back, <span className="gradient-text">Rajesh</span> 👋
+                        Welcome back, <span className="gradient-text">Demo Client</span> 👋
                     </h1>
                     <p className={styles.welcomeSubtitle}>
                         Here&apos;s the latest on your projects
@@ -190,18 +190,17 @@ export default function ClientDashboard() {
                     </div>
                 </div>
 
-                {/* Ongoing Projects Across Agency — just names + status */}
+                {/* Current demo client projects only */}
                 <div className={styles.section}>
                     <div className={styles.sectionHeader}>
                         <h3 className={styles.sectionTitle}>Ongoing Projects</h3>
-                        <span className={styles.sectionSubtitle}>Agency-wide</span>
+                        <span className={styles.sectionSubtitle}>Your demo projects</span>
                     </div>
                     <p className={styles.sectionNote}>
-                        Other projects currently in progress at ProjectHub
+                        Your fictional projects currently in progress
                     </p>
                     <div className={styles.ongoingList}>
                         {ongoingProjects
-                            .filter(p => p.clientId !== CURRENT_CLIENT_ID)
                             .map((project, i) => (
                                 <div
                                     key={project.id}
@@ -217,8 +216,8 @@ export default function ClientDashboard() {
                                     </div>
                                 </div>
                             ))}
-                        {ongoingProjects.filter(p => p.clientId !== CURRENT_CLIENT_ID).length === 0 && (
-                            <p className={styles.emptyNote}>No other ongoing projects right now.</p>
+                        {ongoingProjects.length === 0 && (
+                            <p className={styles.emptyNote}>No ongoing demo projects right now.</p>
                         )}
                     </div>
 

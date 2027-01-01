@@ -6,7 +6,7 @@ import { Receipt, Search, Filter, Plus, FileText, CheckCircle, Clock, AlertTrian
 import styles from './admin-invoices.module.css';
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: any }> = {
-    paid: { label: 'Paid', color: 'var(--status-success)', icon: CheckCircle },
+    paid: { label: 'Example paid (unverified)', color: 'var(--status-success)', icon: CheckCircle },
     sent: { label: 'Sent', color: 'var(--status-info)', icon: Clock },
     overdue: { label: 'Overdue', color: 'var(--status-error)', icon: AlertTriangle },
     draft: { label: 'Draft', color: 'var(--text-tertiary)', icon: FileText },
@@ -32,9 +32,9 @@ export default function AdminInvoicesPage() {
             <div className={styles.header}>
                 <div>
                     <h1 className={styles.title}><Receipt size={24} /> All Invoices</h1>
-                    <p className={styles.subtitle}>Track billing across all clients (Total Paid: ₹{(totalRevenue / 1000).toFixed(1)}k)</p>
+                    <p className={styles.subtitle}>Demo billing examples (Sample paid amount: ₹{(totalRevenue / 1000).toFixed(1)}k)</p>
                 </div>
-                <button className="btn btn-primary"><Plus size={18} /> Create Invoice</button>
+                <button className="btn btn-primary" disabled><Plus size={18} /> Create Invoice</button>
             </div>
 
             <div className={styles.controls}>
@@ -54,7 +54,7 @@ export default function AdminInvoicesPage() {
                     onChange={(e) => setFilter(e.target.value)}
                 >
                     <option value="all">All Status</option>
-                    <option value="paid">Paid</option>
+                    <option value="paid">Example paid (unverified)</option>
                     <option value="sent">Sent</option>
                     <option value="overdue">Overdue</option>
                     <option value="draft">Draft</option>

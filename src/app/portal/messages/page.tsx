@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useAppStore } from '@/store';
 import { Send, Paperclip, Image as ImageIcon, Smile, Check, CheckCheck, Search, FileText } from 'lucide-react';
-import { getMessages, sendMessage, subscribeToMessages, uploadFile, Message } from '@/services/messaging';
+import { getMessages, sendMessage, Message } from '@/services/messaging';
 import styles from './messages.module.css';
 
 export default function MessagesPage() {
@@ -12,29 +12,18 @@ export default function MessagesPage() {
     const [messages, setMessages] = useState<Message[]>([]);
     const [isSending, setIsSending] = useState(false);
     const chatEndRef = useRef<HTMLDivElement>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+    const [messageError, setMessageError] = useState('');
 
-    // Initial Load
     useEffect(() => {
-        const fetchMessages = async () => {
-            const data = await getMessages(activeProject);
-            setMessages(data || []);
-        };
-        fetchMessages();
-
-        // Realtime Subscription
-        const subscription = subscribeToMessages(activeProject, (payload) => {
-            // Optimistically update
-            setMessages((prev) => [...prev, payload.new as Message]);
+        let active = true;
+        setMessages([]);
+        setMessageError('');
+        getMessages(activeProject, 'client').then(data => {
+            if (active) setMessages(data);
+        }).catch(() => {
+            if (active) setMessageError('Demo messages unavailable.');
         });
-
-        // Fallback Polling (if Supabase not fully realtime or localStorage mode)
-        const interval = setInterval(fetchMessages, 2000);
-
-        return () => {
-            subscription?.unsubscribe();
-            clearInterval(interval);
-        };
+        return () => { active = false; };
     }, [activeProject]);
 
     useEffect(() => {
@@ -55,43 +44,17 @@ export default function MessagesPage() {
             read: false,
         };
 
-        const sent = await sendMessage(msg);
+        const sent = await sendMessage(msg, 'client');
         if (sent) {
             setMessages((prev) => [...prev, sent]);
             setNewMessage('');
+            setMessageError('');
+        } else {
+            setMessageError('Demo message not added. Check the project and message length.');
         }
         setIsSending(false);
     };
 
-    const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files && e.target.files[0]) {
-            const file = e.target.files[0];
-            setIsSending(true);
-
-            // Upload to Supabase Storage
-            const url = await uploadFile(file);
-            if (url) {
-                const type = file.type.startsWith('image/') ? 'image' : (file.type.startsWith('video/') ? 'video' : 'file');
-                const msg = {
-                    projectId: activeProject,
-                    senderId: 'client-001',
-                    senderName: 'Me',
-                    senderRole: 'client' as const,
-                    content: type === 'image' ? 'Sent an image' : `Sent a file: ${file.name}`,
-                    type: type as any,
-                    fileUrl: url,
-                    read: false,
-                };
-                const sent = await sendMessage(msg);
-                if (sent) setMessages((prev) => [...prev, sent]);
-            } else {
-                alert('File upload failed. Ensure backend integration is complete.');
-            }
-            setIsSending(false);
-        }
-    };
-
-    const triggerFile = () => fileInputRef.current?.click();
 
     const formatTime = (ts: string) => {
         return new Date(ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
@@ -104,6 +67,7 @@ export default function MessagesPage() {
 
     return (
         <div className={styles.messagesPage}>
+            {messageError && <p role="alert">{messageError}</p>}
             {/* Conversation List */}
             <div className={styles.conversationList}>
                 <div className={styles.convHeader}>
@@ -185,19 +149,18 @@ export default function MessagesPage() {
                 </div>
 
                 <div className={styles.chatInput}>
-                    <input type="file" ref={fileInputRef} onChange={handleFileSelect} className="hidden" style={{ display: 'none' }} />
-                    <button className={styles.inputAction} onClick={triggerFile} title="Attach File"><Paperclip size={18} /></button>
-                    <button className={styles.inputAction} onClick={triggerFile} title="Send Image"><ImageIcon size={18} /></button>
+                    <button className={styles.inputAction} disabled aria-label="Attachments unavailable in demo" title="Attach File"><Paperclip size={18} /></button>
+                    <button className={styles.inputAction} disabled aria-label="Attachments unavailable in demo" title="Send Image"><ImageIcon size={18} /></button>
                     <input
                         type="text"
-                        placeholder="Type a message..."
+                        placeholder="Add a fictional demo message…" maxLength={500}
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                         className={styles.messageInput}
                         disabled={isSending}
                     />
-                    <button className={styles.sendBtn} onClick={handleSend} disabled={!newMessage.trim() || isSending}>
+                    <button className={styles.sendBtn} onClick={handleSend} aria-label="Add demo message (not sent)" disabled={!newMessage.trim() || isSending}>
                         <Send size={18} />
                     </button>
                 </div>
